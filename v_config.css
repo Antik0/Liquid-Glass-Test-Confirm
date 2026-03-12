@@ -1,0 +1,71 @@
+#v-confirm {
+    /* Основной эффект синего стекла */
+    background: rgba(91, 155, 191, 0.15); /* Полупрозрачный основной цвет */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* Граница с оттенком #5B9BFF */
+    border: 1px solid rgba(91, 155, 255, 0.4);
+    border-radius: 24px;
+    
+    /* Мягкое внешнее и внутреннее свечение */
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.1),
+        inset 0 0 15px rgba(91, 155, 255, 0.2);
+    
+    padding: 30px;
+    width: 300px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    
+    /* Анимация появления */
+    animation: liquidShow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.v-button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.glass-btn {
+    flex: 1;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    color: white;
+}
+
+/* Акцентная кнопка "Да" с основным цветом */
+.glass-btn.primary {
+    background: rgba(91, 155, 255, 0.3);
+    border: 1px solid rgba(91, 155, 255, 0.5);
+    font-weight: 600;
+}
+
+.glass-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(91, 155, 255, 0.45);
+    box-shadow: 0 5px 15px rgba(91, 155, 255, 0.3);
+}
+
+.Gray47 {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes liquidShow {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+        backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        backdrop-filter: blur(15px);
+    }
+}
